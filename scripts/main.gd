@@ -31,7 +31,7 @@ var _shot_frames := 0
 var _inspecao_feita := false
 var _shot_real := false
 var _shot_real_forca := false
-var _lowfx := false
+var _lowfx := true   # efeitos Forward+ caros desligados por padrão (crash de 1º draw)
 var _so_splash := false
 var _splash_layer: CanvasLayer = null
 var _boot_frames := 0
@@ -76,8 +76,11 @@ func _ready() -> void:
 	for a0: String in OS.get_cmdline_user_args():
 		if a0 == "--lowfx":
 			_lowfx = true
+		elif a0 == "--highfx":
+			_lowfx = false
 		elif a0 == "--so-splash":
 			_so_splash = true
+	Boot.mark("fx: %s" % ("high" if not _lowfx else "low"))
 	Boot.mark("ready: comecando ambiente e mundo")
 	# dois quadros só com o aviso 2D: quando o primeiro quadro 3D travar a
 	# thread principal compilando shaders, o jogador já está lendo o porquê

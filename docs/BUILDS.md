@@ -76,3 +76,9 @@ driver antigo, ou para contornar o crash conhecido do Forward+.
 sem mundo, e grava "vivo aos Xs" no boot.log a cada 5 segundos. Serve para
 localizar um crash de abertura: se sobreviver, o problema está no conteúdo
 da cena; se morrer igual, está na inicialização do renderer ou da janela.
+
+### Efeitos Forward+ (SSAO, SSIL, SSR, neblina volumétrica)
+Desde o crash de primeiro draw em Vulkan, esses quatro efeitos vêm
+**desligados por padrão** mesmo no build Forward+. `--highfx` religa todos
+(quem quiser testar o visual completo); `--lowfx` continua aceito como
+sinônimo do padrão. O boot.log grava `fx: low` ou `fx: high`.
