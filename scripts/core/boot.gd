@@ -25,6 +25,7 @@ const ACTIONS := {
 func _ready() -> void:
 	_abre_log()
 	mark("boot")
+	mark("renderer: %s" % RenderingServer.get_current_rendering_method())
 	_ensure_actions()
 	Engine.max_fps = 120
 	process_mode = Node.PROCESS_MODE_ALWAYS

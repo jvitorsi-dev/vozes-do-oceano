@@ -35,7 +35,7 @@ var _lowfx := false
 var _so_splash := false
 var _splash_layer: CanvasLayer = null
 var _boot_frames := 0
-var _boot_next := 5.0
+var _boot_next := -1.0
 ## Tomadas repetidas no modo --real (uma por tipo de ambiente).
 const SHOTS_REAIS := ["hangar", "anel", "refeitorio", "comando", "engenharia", "deposito",
 		"cabines", "enfermaria", "corredorobs", "observatorio"]
@@ -692,6 +692,13 @@ func _boot_beat(delta: float) -> void:
 			_splash_layer.queue_free()
 			_splash_layer = null
 	var t := Time.get_ticks_msec() / 1000.0
+	if _boot_next < 0.0:
+		_boot_next = t + 5.0
 	if t < 180.0 and t >= _boot_next:
 		Boot.mark("vivo aos %ds" % int(t))
 		_boot_next = t + 5.0
+	# os primeiros quadros marcados no FIM do _process: se o log terminar
+	# num "proc fim quadro N", o frame N+1 morreu no desenho (renderer);
+	# se terminar antes, morreu no processamento de algum no
+	if _boot_frames <= 12:
+		Boot.mark("proc fim quadro %d" % _boot_frames)
