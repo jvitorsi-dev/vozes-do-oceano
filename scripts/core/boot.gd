@@ -26,6 +26,8 @@ func _ready() -> void:
 	_abre_log()
 	mark("boot")
 	mark("renderer: %s" % RenderingServer.get_current_rendering_method())
+	RenderingServer.frame_pre_draw.connect(_pre_draw)
+	RenderingServer.frame_post_draw.connect(_pos_draw)
 	_ensure_actions()
 	Engine.max_fps = 120
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -38,6 +40,20 @@ func _abre_log() -> void:
 	var path := "user://boot.log" if OS.has_feature("web") \
 			else OS.get_executable_path().get_base_dir().path_join("boot.log")
 	_log = FileAccess.open(path, FileAccess.WRITE)
+
+
+var _draws := 0
+
+
+func _pre_draw() -> void:
+	_draws += 1
+	if _draws <= 12:
+		mark("draw %d pre" % _draws)
+
+
+func _pos_draw() -> void:
+	if _draws <= 12:
+		mark("draw %d post" % _draws)
 
 
 ## Marco de abertura: linha com hora e segundos desde o processo nascer.
